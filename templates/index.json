@@ -1,0 +1,1517 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<p>Wait for you</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground-heading)",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-secondary",
+            "width": "fit-content",
+            "custom_width": 28,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_YLPk4p",
+        "button_H9gpTf"
+      ],
+      "custom_css": [
+        "a {padding-block: 10px; border-radius: 0px;}"
+      ],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/lehenga.webp",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/libase-blog-05-13.webp",
+        "media_type_2_mobile": "image",
+        "link": "shopify://collections/women",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 8,
+        "section_width": "page-width",
+        "section_height": "custom",
+        "section_height_custom": 100,
+        "color_scheme": "scheme-6",
+        "toggle_overlay": true,
+        "overlay_color": "#1212123b",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 24,
+        "padding-block-start": 100,
+        "padding-block-end": 72
+      }
+    },
+    "custom_liquid_CiCkkX": {
+      "type": "custom-liquid",
+      "name": "t:names.custom_liquid",
+      "settings": {
+        "custom_liquid": "<style>\n \n  /* Trigger button */\n  .open-btn {\n    background: #3b36b8;\n    color: #fff;\n    border: none;\n    padding: 14px 32px;\n    font-family: 'DM Sans', sans-serif;\n    font-size: 15px;\n    font-weight: 500;\n    border-radius: 8px;\n    cursor: pointer;\n    letter-spacing: 0.3px;\n    transition: background 0.2s;\n  }\n  .open-btn:hover { background: #2f2b9a; }\n\n  /* Overlay */\n  .overlay {\n    display: none;\n    position: fixed;\n    inset: 0;\n    background: rgba(0,0,0,0.45);\n    z-index: 1000;\n    align-items: center;\n    justify-content: center;\n    animation: fadeIn 0.2s ease;\n  }\n  .overlay.active { display: flex; }\n  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }\n\n  /* Modal */\n  .modal {\n    background: #fff;\n    border-radius: 16px;\n    width: 100%;\n    max-width: 720px;\n    max-height: 90vh;\n    display: flex;\n    flex-direction: column;\n    overflow: hidden;\n    box-shadow: 0 24px 64px rgba(0,0,0,0.18);\n    animation: slideUp 0.25s ease;\n  }\n  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }\n\n  /* Header */\n  .modal-header {\n    padding: 28px 32px 0;\n    position: relative;\n    background: #fff;\n  }\n  .close-btn {\n    position: absolute;\n    top: 20px;\n    right: 24px;\n    background: none;\n    border: none;\n    font-size: 22px;\n    cursor: pointer;\n    color: #888;\n    line-height: 1;\n    transition: color 0.2s;\n  }\n  .close-btn:hover { color: #333; }\n\n  /* Step progress */\n  .steps {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n    gap: 0;\n    margin-bottom: 0;\n  }\n  .step {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n    padding-bottom: 16px;\n  }\n  .step-bar {\n    width: 100%;\n    height: 3px;\n    background: #e5e5e5;\n    border-radius: 2px;\n    margin-bottom: 10px;\n    transition: background 0.3s;\n  }\n  .step.active .step-bar,\n  .step.done .step-bar { background: #3b36b8; }\n\n  .step-label {\n    font-size: 11px;\n    font-weight: 500;\n    letter-spacing: 0.8px;\n    text-transform: uppercase;\n    color: #aaa;\n  }\n  .step.active .step-label { color: #3b36b8; }\n  .step.done .step-label { color: #555; }\n\n  .step-title {\n    font-size: 14px;\n    font-weight: 500;\n    color: #333;\n    font-family: 'Cormorant Garamond', serif;\n    font-size: 16px;\n  }\n\n  /* Body */\n  .modal-body {\n    padding: 24px 32px;\n    overflow-y: auto;\n    flex: 1;\n    background: #f7f8fb;\n  }\n\n  /* STEP 1 — Product card */\n  .product-card {\n    background: #fff;\n    border-radius: 12px;\n    border: 1px solid #e8e8ec;\n    overflow: hidden;\n  }\n  .product-card-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 18px 20px;\n    border-bottom: 1px solid #e8e8ec;\n  }\n  .product-info { display: flex; align-items: center; gap: 14px; }\n  .product-thumb {\n    width: 52px;\n    height: 52px;\n    border-radius: 50%;\n    object-fit: cover;\n    background: #ddd;\n    flex-shrink: 0;\n  }\n  .product-name {\n    font-family: 'Cormorant Garamond', serif;\n    font-size: 18px;\n    font-weight: 600;\n    color: #1a1a2e;\n  }\n  .product-actions { display: flex; gap: 8px; }\n  .icon-btn {\n    width: 38px; height: 38px;\n    border: 1.5px solid #ddd;\n    border-radius: 8px;\n    background: none;\n    cursor: pointer;\n    display: flex; align-items: center; justify-content: center;\n    color: #666;\n    font-size: 15px;\n    transition: border-color 0.2s, color 0.2s;\n  }\n  .icon-btn:hover { border-color: #3b36b8; color: #3b36b8; }\n\n  .product-table { width: 100%; }\n  .product-table thead tr th {\n    padding: 12px 20px;\n    font-size: 11px;\n    letter-spacing: 0.8px;\n    text-transform: uppercase;\n    color: #aaa;\n    font-weight: 500;\n    text-align: left;\n    background: #fafafa;\n    border-bottom: 1px solid #e8e8ec;\n  }\n  .product-table thead tr th:last-child { text-align: right; }\n  .product-table tbody tr td {\n    padding: 16px 20px;\n    font-size: 14px;\n    color: #333;\n  }\n  .product-table tbody tr td:last-child { text-align: right; font-weight: 500; }\n\n  /* STEP 2 — Form */\n  .form-section-title {\n    font-family: 'Cormorant Garamond', serif;\n    font-size: 22px;\n    font-weight: 600;\n    color: #1a1a2e;\n    margin-bottom: 20px;\n    padding-bottom: 16px;\n    border-bottom: 1px solid #e8e8ec;\n    background: #fff;\n    border-radius: 12px 12px 0 0;\n    padding: 20px 24px 16px;\n  }\n  .form-card {\n    background: #fff;\n    border-radius: 12px;\n    border: 1px solid #e8e8ec;\n    overflow: hidden;\n  }\n  .form-card .form-section-title { border-radius: 0; margin: 0; }\n  .form-fields { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }\n\n  .field-group { display: flex; flex-direction: column; gap: 6px; }\n  .field-group label {\n    font-size: 13px;\n    font-weight: 500;\n    color: #444;\n  }\n  .field-group label span { color: #e63535; }\n  .field-group input,\n  .field-group textarea,\n  .field-group select {\n    width: 100%;\n    padding: 12px 14px;\n    border: 1.5px solid #e0e0e8;\n    border-radius: 8px;\n    font-family: 'DM Sans', sans-serif;\n    font-size: 14px;\n    color: #333;\n    outline: none;\n    transition: border-color 0.2s, box-shadow 0.2s;\n    background: #fff;\n  }\n  .field-group input:focus,\n  .field-group textarea:focus,\n  .field-group select:focus {\n    border-color: #3b36b8;\n    box-shadow: 0 0 0 3px rgba(59,54,184,0.08);\n  }\n  .phone-row { display: flex; gap: 8px; }\n  .phone-country {\n    display: flex; align-items: center; gap: 6px;\n    padding: 12px 12px;\n    border: 1.5px solid #e0e0e8;\n    border-radius: 8px;\n    background: #fff;\n    cursor: pointer;\n    white-space: nowrap;\n    font-size: 14px;\n    color: #333;\n    min-width: fit-content;\n    outline: none;\n    transition: border-color 0.2s;\n  }\n  .phone-country:focus { border-color: #3b36b8; }\n  .phone-row input { flex: 1; }\n\n  /* STEP 3 — Review */\n  .review-section {\n    background: #fff;\n    border-radius: 12px;\n    border: 1px solid #e8e8ec;\n    margin-bottom: 16px;\n    overflow: hidden;\n  }\n  .review-section-header {\n    padding: 16px 20px;\n    border-bottom: 1px solid #e8e8ec;\n    background: #fafafa;\n  }\n  .review-section-header h3 {\n    font-family: 'Cormorant Garamond', serif;\n    font-size: 18px;\n    font-weight: 600;\n    color: #1a1a2e;\n  }\n  .review-section-header p {\n    font-size: 13px;\n    color: #888;\n    margin-top: 2px;\n  }\n  .review-table { width: 100%; }\n  .review-table thead th {\n    padding: 12px 20px;\n    font-size: 11px;\n    letter-spacing: 0.8px;\n    text-transform: uppercase;\n    color: #aaa;\n    font-weight: 500;\n    text-align: left;\n    border-bottom: 1px solid #e8e8ec;\n  }\n  .review-table thead th:last-child { text-align: right; }\n  .review-table tbody td {\n    padding: 14px 20px;\n    font-size: 14px;\n    color: #333;\n  }\n  .review-table tbody td .sku { font-size: 12px; color: #999; }\n  .review-table tbody td:last-child { text-align: right; font-weight: 500; }\n\n  .review-fields { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }\n  .review-field label { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; }\n  .review-field value, .review-field p { font-size: 14px; color: #222; font-weight: 500; margin-top: 2px; }\n\n  /* Footer */\n  .modal-footer {\n    padding: 20px 32px;\n    background: #fff;\n    border-top: 1px solid #eee;\n    display: flex;\n    gap: 12px;\n  }\n  .btn-secondary {\n    flex: 1;\n    padding: 14px;\n    border: 1.5px solid #ddd;\n    border-radius: 10px;\n    background: none;\n    font-family: 'DM Sans', sans-serif;\n    font-size: 15px;\n    font-weight: 500;\n    color: #444;\n    cursor: pointer;\n    transition: border-color 0.2s, color 0.2s;\n  }\n  .btn-secondary:hover { border-color: #3b36b8; color: #3b36b8; }\n  .btn-primary {\n    flex: 2;\n    padding: 14px;\n    background: #3b36b8;\n    border: none;\n    border-radius: 10px;\n    font-family: 'DM Sans', sans-serif;\n    font-size: 15px;\n    font-weight: 500;\n    color: #fff;\n    cursor: pointer;\n    transition: background 0.2s;\n    letter-spacing: 0.2px;\n  }\n  .btn-primary:hover { background: #2f2b9a; }\n  .btn-primary:disabled { background: #9997d1; cursor: not-allowed; }\n\n  /* Success state */\n  .success-screen {\n    display: none;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    padding: 48px 32px;\n    text-align: center;\n    gap: 16px;\n  }\n  .success-screen.active { display: flex; }\n  .success-icon {\n    width: 64px; height: 64px;\n    border-radius: 50%;\n    background: #ecfdf5;\n    display: flex; align-items: center; justify-content: center;\n    font-size: 28px;\n    margin-bottom: 8px;\n  }\n  .success-screen h2 {\n    font-family: 'Cormorant Garamond', serif;\n    font-size: 26px;\n    color: #1a1a2e;\n  }\n  .success-screen p { font-size: 14px; color: #777; max-width: 360px; line-height: 1.6; }\n\n  /* Error msg */\n  .error-msg { font-size: 12px; color: #e63535; margin-top: 4px; display: none; }\n  .field-group.error input,\n  .field-group.error select { border-color: #e63535; }\n  .field-group.error .error-msg { display: block; }\n\n  @media (max-width: 600px) {\n    .modal { max-width: 100vw; border-radius: 16px 16px 0 0; align-self: flex-end; }\n    .modal-header, .modal-body, .modal-footer { padding-left: 18px; padding-right: 18px; }\n  }\n</style>\n</head>\n<body>\n\n<button class=\"open-btn\" onclick=\"openModal()\">Request a Quote</button>\n\n<!-- Modal Overlay -->\n<div class=\"overlay\" id=\"overlay\" onclick=\"handleOverlayClick(event)\">\n  <div class=\"modal\" id=\"modal\">\n\n    <!-- Header -->\n    <div class=\"modal-header\">\n      <button class=\"close-btn\" onclick=\"closeModal()\">&#x2715;</button>\n      <div class=\"steps\" id=\"steps-bar\">\n        <div class=\"step active\" id=\"step-indicator-1\">\n          <div class=\"step-bar\"></div>\n          <span class=\"step-label\">Step 1</span>\n          <span class=\"step-title\">Product selection</span>\n        </div>\n        <div class=\"step\" id=\"step-indicator-2\">\n          <div class=\"step-bar\"></div>\n          <span class=\"step-label\">Step 2</span>\n          <span class=\"step-title\">Contact information</span>\n        </div>\n        <div class=\"step\" id=\"step-indicator-3\">\n          <div class=\"step-bar\"></div>\n          <span class=\"step-label\">Step 3</span>\n          <span class=\"step-title\">Review information</span>\n        </div>\n      </div>\n    </div>\n\n    <!-- Body -->\n    <div class=\"modal-body\" id=\"modal-body\">\n\n      <!-- STEP 1: Product Selection -->\n      <div id=\"step1\">\n        <div class=\"product-card\">\n          <div class=\"product-card-header\">\n            <div class=\"product-info\">\n              <div class=\"product-thumb\" style=\"background: linear-gradient(135deg, #f5c6cb, #d4a5b0); display:flex;align-items:center;justify-content:center;font-size:22px;\">👗</div>\n              <span class=\"product-name\">The Silent Garden Tulle Japanese Pink Lehenga</span>\n            </div>\n            <div class=\"product-actions\">\n              <button class=\"icon-btn\" title=\"Edit\">✏️</button>\n              <button class=\"icon-btn\" title=\"Remove\" onclick=\"removeProduct()\">🗑️</button>\n            </div>\n          </div>\n          <table class=\"product-table\">\n            <thead>\n              <tr>\n                <th>Variant</th>\n                <th>SKU</th>\n                <th>Quantity</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr>\n                <td>The Silent Garden Tulle Japanese Pink Lehenga</td>\n                <td>MLCV-3059-SAMPLE</td>\n                <td>1</td>\n              </tr>\n            </tbody>\n          </table>\n        </div>\n      </div>\n\n      <!-- STEP 2: Contact Information (hidden) -->\n      <div id=\"step2\" style=\"display:none;\">\n        <div class=\"form-card\">\n          <div class=\"form-section-title\">Price Request</div>\n          <div class=\"form-fields\">\n            <div class=\"field-group\" id=\"fg-name\">\n              <label>Name <span>*</span></label>\n              <input type=\"text\" id=\"input-name\" placeholder=\"Enter Name\" />\n              <span class=\"error-msg\">Name is required</span>\n            </div>\n            <div class=\"field-group\" id=\"fg-phone\">\n              <label>Phone <span>*</span></label>\n              <div class=\"phone-row\">\n                <select class=\"phone-country\" id=\"country-code\">\n                  <option value=\"+91\">🇮🇳 +91</option>\n                  <option value=\"+1\">🇺🇸 +1</option>\n                  <option value=\"+44\">🇬🇧 +44</option>\n                  <option value=\"+971\">🇦🇪 +971</option>\n                  <option value=\"+61\">🇦🇺 +61</option>\n                  <option value=\"+65\">🇸🇬 +65</option>\n                  <option value=\"+60\">🇲🇾 +60</option>\n                  <option value=\"+49\">🇩🇪 +49</option>\n                  <option value=\"+33\">🇫🇷 +33</option>\n                  <option value=\"+81\">🇯🇵 +81</option>\n                </select>\n                <input type=\"tel\" id=\"input-phone\" placeholder=\"81234 56789\" />\n              </div>\n              <span class=\"error-msg\">Valid phone number is required</span>\n            </div>\n            <div class=\"field-group\" id=\"fg-email\">\n              <label>Email</label>\n              <input type=\"email\" id=\"input-email\" placeholder=\"Enter Email\" />\n              <span class=\"error-msg\">Enter a valid email</span>\n            </div>\n            <div class=\"field-group\">\n              <label>Message / Notes</label>\n              <textarea id=\"input-message\" rows=\"3\" placeholder=\"Any special requirements or questions...\"></textarea>\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <!-- STEP 3: Review -->\n      <div id=\"step3\" style=\"display:none;\">\n        <div class=\"review-section\">\n          <div class=\"review-section-header\">\n            <h3>Products</h3>\n            <p>The following products will be added to your quote request</p>\n          </div>\n          <table class=\"review-table\">\n            <thead>\n              <tr>\n                <th>The Silent Garden Tulle Japanese Pink Lehenga</th>\n                <th>Quantity</th>\n              </tr>\n            </thead>\n            <tbody>\n              <tr>\n                <td>\n                  The Silent Garden Tulle Japanese Pink Lehenga\n                  <div class=\"sku\">SKU: MLCV-3059-SAMPLE</div>\n                </td>\n                <td>1</td>\n              </tr>\n            </tbody>\n          </table>\n        </div>\n\n        <div class=\"review-section\">\n          <div class=\"review-section-header\">\n            <h3>Price Request</h3>\n          </div>\n          <div class=\"review-fields\">\n            <div class=\"review-field\">\n              <label>Name</label>\n              <p id=\"review-name\">—</p>\n            </div>\n            <div class=\"review-field\">\n              <label>Phone</label>\n              <p id=\"review-phone\">—</p>\n            </div>\n            <div class=\"review-field\" id=\"review-email-row\">\n              <label>Email</label>\n              <p id=\"review-email\">—</p>\n            </div>\n            <div class=\"review-field\" id=\"review-message-row\">\n              <label>Message</label>\n              <p id=\"review-message\">—</p>\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <!-- Success Screen -->\n      <div class=\"success-screen\" id=\"success-screen\">\n        <div class=\"success-icon\">✅</div>\n        <h2>Quote Request Submitted!</h2>\n        <p>Thank you! We've received your request for <strong>The Silent Garden Tulle Japanese Pink Lehenga</strong>. Our team will get back to you shortly.</p>\n        <button class=\"btn-primary\" style=\"width:200px;margin-top:8px;\" onclick=\"closeModal()\">Close</button>\n      </div>\n\n    </div><!-- end modal-body -->\n\n    <!-- Footer -->\n    <div class=\"modal-footer\" id=\"modal-footer\">\n      <button class=\"btn-secondary\" id=\"btn-left\" onclick=\"goBack()\">Continue Browsing</button>\n      <button class=\"btn-primary\" id=\"btn-right\" onclick=\"goNext()\">Next Step</button>\n    </div>\n\n  </div><!-- end modal -->\n</div><!-- end overlay -->\n\n<!-- Hidden Shopify Contact Form (submits data) -->\n<!--\n  IMPORTANT FOR SHOPIFY:\n  Replace action with your store's /contact URL.\n  Shopify sends the submitted contact form data to the store email (configured in Notifications).\n  All hidden fields are passed as 'contact[body]' content.\n-->\n<form id=\"shopify-form\" method=\"POST\" action=\"/contact#contact_form\" style=\"display:none;\">\n  <input type=\"hidden\" name=\"form_type\" value=\"contact\"/>\n  <input type=\"hidden\" name=\"utf8\" value=\"✓\"/>\n  <input type=\"hidden\" name=\"contact[name]\" id=\"sf-name\"/>\n  <input type=\"hidden\" name=\"contact[phone]\" id=\"sf-phone\"/>\n  <input type=\"hidden\" name=\"contact[email]\" id=\"sf-email\"/>\n  <input type=\"hidden\" name=\"contact[body]\" id=\"sf-body\"/>\n  <button type=\"submit\" id=\"sf-submit\">Submit</button>\n</form>\n\n<script>\n  let currentStep = 1;\n\n  function openModal() {\n    document.getElementById('overlay').classList.add('active');\n    document.body.style.overflow = 'hidden';\n    currentStep = 1;\n    renderStep();\n  }\n\n  function closeModal() {\n    document.getElementById('overlay').classList.remove('active');\n    document.body.style.overflow = '';\n    // Reset after close\n    setTimeout(() => {\n      currentStep = 1;\n      renderStep();\n      document.getElementById('success-screen').classList.remove('active');\n      document.getElementById('modal-footer').style.display = 'flex';\n      document.getElementById('steps-bar').style.display = 'grid';\n    }, 300);\n  }\n\n  function handleOverlayClick(e) {\n    if (e.target === document.getElementById('overlay')) closeModal();\n  }\n\n  function updateStepIndicators() {\n    for (let i = 1; i <= 3; i++) {\n      const el = document.getElementById('step-indicator-' + i);\n      el.classList.remove('active', 'done');\n      if (i === currentStep) el.classList.add('active');\n      else if (i < currentStep) el.classList.add('done');\n    }\n  }\n\n  function renderStep() {\n    document.getElementById('step1').style.display = currentStep === 1 ? 'block' : 'none';\n    document.getElementById('step2').style.display = currentStep === 2 ? 'block' : 'none';\n    document.getElementById('step3').style.display = currentStep === 3 ? 'block' : 'none';\n\n    const btnLeft = document.getElementById('btn-left');\n    const btnRight = document.getElementById('btn-right');\n\n    if (currentStep === 1) {\n      btnLeft.textContent = 'Continue Browsing';\n      btnRight.textContent = 'Next Step';\n    } else if (currentStep === 2) {\n      btnLeft.textContent = 'Previous Step';\n      btnRight.textContent = 'Review Information';\n    } else if (currentStep === 3) {\n      btnLeft.textContent = 'Previous Step';\n      btnRight.textContent = 'Submit Quote Request';\n    }\n\n    updateStepIndicators();\n  }\n\n  function goBack() {\n    if (currentStep === 1) { closeModal(); return; }\n    currentStep--;\n    renderStep();\n  }\n\n  function validateStep2() {\n    let valid = true;\n    const name = document.getElementById('input-name').value.trim();\n    const phone = document.getElementById('input-phone').value.trim();\n    const email = document.getElementById('input-email').value.trim();\n\n    const fgName = document.getElementById('fg-name');\n    const fgPhone = document.getElementById('fg-phone');\n    const fgEmail = document.getElementById('fg-email');\n\n    fgName.classList.remove('error');\n    fgPhone.classList.remove('error');\n    fgEmail.classList.remove('error');\n\n    if (!name) { fgName.classList.add('error'); valid = false; }\n    if (!phone || phone.length < 7) { fgPhone.classList.add('error'); valid = false; }\n    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) { fgEmail.classList.add('error'); valid = false; }\n\n    return valid;\n  }\n\n  function populateReview() {\n    const name = document.getElementById('input-name').value.trim();\n    const phone = document.getElementById('input-phone').value.trim();\n    const countryCode = document.getElementById('country-code').value;\n    const email = document.getElementById('input-email').value.trim();\n    const message = document.getElementById('input-message').value.trim();\n\n    document.getElementById('review-name').textContent = name;\n    document.getElementById('review-phone').textContent = countryCode + phone;\n    document.getElementById('review-email').textContent = email || '—';\n    document.getElementById('review-email-row').style.display = email ? 'block' : 'none';\n    document.getElementById('review-message').textContent = message || '—';\n    document.getElementById('review-message-row').style.display = message ? 'block' : 'none';\n  }\n\n  function goNext() {\n    if (currentStep === 1) {\n      currentStep = 2;\n      renderStep();\n    } else if (currentStep === 2) {\n      if (!validateStep2()) return;\n      populateReview();\n      currentStep = 3;\n      renderStep();\n    } else if (currentStep === 3) {\n      submitToShopify();\n    }\n  }\n\n  function submitToShopify() {\n    const name = document.getElementById('input-name').value.trim();\n    const phone = document.getElementById('input-phone').value.trim();\n    const countryCode = document.getElementById('country-code').value;\n    const email = document.getElementById('input-email').value.trim();\n    const message = document.getElementById('input-message').value.trim();\n\n    const fullPhone = countryCode + phone;\n\n    // Build the message body for Shopify contact form\n    const body = `\n📦 QUOTE REQUEST\n\nProduct: The Silent Garden Tulle Japanese Pink Lehenga\nSKU: MLCV-3059-SAMPLE\nQuantity: 1\n\n👤 Customer Details:\nName: ${name}\nPhone: ${fullPhone}\nEmail: ${email || 'Not provided'}\n\n📝 Notes: ${message || 'None'}\n    `.trim();\n\n    // Populate hidden form\n    document.getElementById('sf-name').value = name;\n    document.getElementById('sf-phone').value = fullPhone;\n    document.getElementById('sf-email').value = email || 'noreply@customer.com';\n    document.getElementById('sf-body').value = body;\n\n    // Show success (in real Shopify, the form will POST and redirect)\n    // For live Shopify, uncomment the line below and remove the success screen logic:\n    // document.getElementById('shopify-form').submit();\n\n    // For demo / if using AJAX on Shopify:\n    showSuccess();\n  }\n\n  function showSuccess() {\n    document.getElementById('step3').style.display = 'none';\n    document.getElementById('success-screen').classList.add('active');\n    document.getElementById('modal-footer').style.display = 'none';\n    document.getElementById('steps-bar').style.display = 'none';\n  }\n\n  function removeProduct() {\n    if (confirm('Remove this product from your quote?')) {\n      alert('Product removed. You can add a product by browsing.');\n      closeModal();\n    }\n  }\n</script>",
+        "color_scheme": "scheme-5",
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "name": "Featured collection",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "section_9ge7Qm": {
+      "type": "section",
+      "blocks": {
+        "group_GWmDNB": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fit-content",
+            "custom_width": 58,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "custom_height": 100,
+            "inherit_color_scheme": false,
+            "color_scheme": "scheme-5",
+            "background_media": "image",
+            "video_position": "cover",
+            "background_image": "shopify://shop_images/25-sand.webp",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": true,
+            "overlay_color": "#0000008a",
+            "overlay_style": "gradient",
+            "gradient_direction": "to top",
+            "link": "#",
+            "open_in_new_tab": true,
+            "placeholder": "hero-apparel-2",
+            "padding-block-start": 40,
+            "padding-block-end": 40,
+            "padding-inline-start": 100,
+            "padding-inline-end": 40
+          },
+          "blocks": {
+            "spacer_JMddfa": {
+              "type": "spacer",
+              "settings": {
+                "size": "pixel",
+                "percent_size": 100,
+                "pixel_size": 16,
+                "custom_mobile_size": false,
+                "size_mobile": "percent",
+                "percent_size_mobile": 100,
+                "pixel_size_mobile": 120
+              },
+              "blocks": {}
+            },
+            "text_dGEDGx": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>New arrivals</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_jfcy86": {
+              "type": "button",
+              "settings": {
+                "label": "Shop now",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "spacer_JMddfa",
+            "text_dGEDGx",
+            "button_jfcy86"
+          ]
+        },
+        "group_6AERyk": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "custom_height": 100,
+            "inherit_color_scheme": false,
+            "color_scheme": "scheme-6",
+            "background_media": "image",
+            "video_position": "cover",
+            "background_image": "shopify://shop_images/sand-feature-img.jpg",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": true,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "hero-apparel-1",
+            "padding-block-start": 40,
+            "padding-block-end": 40,
+            "padding-inline-start": 40,
+            "padding-inline-end": 40
+          },
+          "blocks": {
+            "spacer_gk893B": {
+              "type": "spacer",
+              "settings": {
+                "size": "pixel",
+                "percent_size": 100,
+                "pixel_size": 16,
+                "custom_mobile_size": false,
+                "size_mobile": "percent",
+                "percent_size_mobile": 100,
+                "pixel_size_mobile": 120
+              },
+              "blocks": {}
+            },
+            "text_hqNPw4": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Bestsellers</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_T73kgY": {
+              "type": "button",
+              "settings": {
+                "label": "Shop now",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "spacer_gk893B",
+            "text_hqNPw4",
+            "button_T73kgY"
+          ]
+        }
+      },
+      "block_order": [
+        "group_GWmDNB",
+        "group_6AERyk"
+      ],
+      "name": "t:names.split_showcase",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 0,
+        "section_width": "full-width",
+        "section_height": "large",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "slideshow_XRd6gc": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_VmAXLC": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/Banner-slide-top.webp",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 12,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_MBgTEd": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "flex-end",
+                "gap": 12,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "custom",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": false,
+                "color_scheme": "scheme-6",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 48,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {
+                "text_grMLWm": {
+                  "type": "text",
+                  "disabled": true,
+                  "settings": {
+                    "text": "<h2>New arrivals</h2>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_hKt3aK": {
+                  "type": "text",
+                  "disabled": true,
+                  "settings": {
+                    "text": "<p>Introducing our latest products, made especially for the season. Shop your favorites before they're gone!</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 20,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "button_y8dyKw": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button-secondary",
+                    "width": "custom",
+                    "custom_width": 44,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_grMLWm",
+                "text_hKt3aK",
+                "button_y8dyKw"
+              ]
+            }
+          },
+          "block_order": [
+            "group_MBgTEd"
+          ]
+        },
+        "slide_jdeBYJ": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/kurta_set.webp",
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_hM8BLK": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "center",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "custom",
+                "custom_width_mobile": 85,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": false,
+                "color_scheme": "scheme-6",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 48,
+                "padding-block-end": 48,
+                "padding-inline-start": 48,
+                "padding-inline-end": 48
+              },
+              "blocks": {
+                "text_y6q3ic": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Bestsellers</h2>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_39tjQe": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Discover the bestsellers that have captured the hearts of our customers with their perfect blend of functionality and style.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 20,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "button_CqEn3t": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Shop now",
+                    "link": "shopify://collections/all",
+                    "open_in_new_tab": false,
+                    "style_class": "button",
+                    "width": "fit-content",
+                    "custom_width": 100,
+                    "width_mobile": "fit-content",
+                    "custom_width_mobile": 100
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_y6q3ic",
+                "text_39tjQe",
+                "button_CqEn3t"
+              ]
+            }
+          },
+          "block_order": [
+            "group_hM8BLK"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_VmAXLC",
+        "slide_jdeBYJ"
+      ],
+      "custom_css": [
+        "a {padding-block: 10px; border-radius: 0px;}"
+      ],
+      "name": "t:names.slideshow",
+      "settings": {
+        "display_mode": "full_frame",
+        "section_width": "full-width",
+        "full_frame_on_mobile": false,
+        "slideshow_gap": 12,
+        "corner_radius": 0,
+        "slide_height": "medium",
+        "content_position": "on-media",
+        "color_scheme": "scheme-6",
+        "icons_style": "none",
+        "icons_shape": "none",
+        "slideshow_controls_style": "dots",
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "collection_list_fHap8j": {
+      "type": "collection-list",
+      "blocks": {
+        "group_BUCajk": {
+          "type": "group",
+          "name": "t:names.header",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_DFz98X": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<h3>Shop by collection</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 16,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_DFz98X"
+          ]
+        },
+        "static-collection-card": {
+          "type": "_collection-card",
+          "name": "t:names.collection_card",
+          "static": true,
+          "settings": {
+            "placement": "on_image",
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "flex-end",
+            "collection_card_gap": 8,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0
+          },
+          "blocks": {
+            "collection_title_tikLEr": {
+              "type": "collection-title",
+              "name": "t:names.collection_title",
+              "settings": {
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": true,
+                "background_color": "#ffffff",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 4,
+                "padding-inline-start": 8,
+                "padding-inline-end": 8
+              },
+              "blocks": {}
+            },
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "name": "t:names.collection_card_image",
+              "static": true,
+              "settings": {
+                "image_ratio": "adapt",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "collection_title_tikLEr"
+          ]
+        }
+      },
+      "block_order": [
+        "group_BUCajk"
+      ],
+      "name": "t:names.collections_bento",
+      "settings": {
+        "collection_list": [
+          "frontpage",
+          "men",
+          "women",
+          "sale",
+          "kids"
+        ],
+        "layout_type": "bento",
+        "carousel_on_mobile": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "bento_gap": 8,
+        "rows_gap": 8,
+        "max_collections": 4,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 12,
+        "color_scheme": "",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "section_bBzGbd": {
+      "type": "section",
+      "blocks": {
+        "group_paT6ch": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "icon_9gqCTb": {
+              "type": "icon",
+              "settings": {
+                "icon": "eye",
+                "width": 32,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "group_pFfW6m": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_fq7KRH": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Intentional design</h2>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_XgbpWe": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Everything we do starts with why</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_fq7KRH",
+                "text_XgbpWe"
+              ]
+            }
+          },
+          "block_order": [
+            "icon_9gqCTb",
+            "group_pFfW6m"
+          ]
+        },
+        "group_4MLPXF": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "icon_pUwtDM": {
+              "type": "icon",
+              "settings": {
+                "icon": "heart",
+                "width": 32,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "group_eYHMLW": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_qQVgVG": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>Made with care</h2>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_3TcPDk": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We believe in building better</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_qQVgVG",
+                "text_3TcPDk"
+              ]
+            }
+          },
+          "block_order": [
+            "icon_pUwtDM",
+            "group_eYHMLW"
+          ]
+        },
+        "group_AM3F3j": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "icon_tFLW9q": {
+              "type": "icon",
+              "settings": {
+                "icon": "silhouette",
+                "width": 32,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "group_gQftma": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_p6dmVU": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h2>A team with a goal</h2>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_PPQdGJ": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Real people making great products</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "center",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_p6dmVU",
+                "text_PPQdGJ"
+              ]
+            }
+          },
+          "block_order": [
+            "icon_tFLW9q",
+            "group_gQftma"
+          ]
+        }
+      },
+      "block_order": [
+        "group_paT6ch",
+        "group_4MLPXF",
+        "group_AM3F3j"
+      ],
+      "name": "t:names.icons_with_text",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    }
+  },
+  "order": [
+    "hero_jVaWmY",
+    "custom_liquid_CiCkkX",
+    "product_list_fa6P9H",
+    "section_9ge7Qm",
+    "slideshow_XRd6gc",
+    "collection_list_fHap8j",
+    "section_bBzGbd"
+  ]
+}
