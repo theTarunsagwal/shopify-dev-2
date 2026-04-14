@@ -95,6 +95,66 @@
         "padding-block-end": 72
       }
     },
+    "image_full_width_XY12": {
+      "type": "image-full-width",
+      "name": "Image Carousel Banner",
+      "settings": {
+        "object_fit": "cover",
+        "object_position": "center",
+        "mobile_height": 100,
+        "autoplay": true,
+        "autoplay_speed": 5000,
+        "transition_speed": 600,
+        "overlay_opacity": 30,
+        "banner_vertical_position": "center",
+        "banner_horizontal_position": "center",
+        "button_color": "#000000",
+        "button_text_color": "#ffffff"
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "name": "Slide 1",
+          "settings": {
+            "image": "shopify://shop_images/lehenga.webp",
+            "show_banner": true,
+            "heading": "Full width image section",
+            "description": "Add your first banner text here",
+            "button_text": "Shop now",
+            "button_link": "shopify://collections/all"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ]
+    },
+    "women_products_grid_9Zk2mL": {
+      "type": "women-products-grid",
+      "name": "Women Products Grid",
+      "settings": {
+        "show_title": true,
+        "title": "Women's Collection",
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 16,
+        "rows_gap": 16,
+        "card_gap": 12,
+        "image_border_radius": 8,
+        "title_font_size": 18,
+        "description_font_size": 14,
+        "description_margin": 8,
+        "price_font_size": 16,
+        "show_button": true,
+        "section_width": "page-width",
+        "gap": 24,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
     "custom_liquid_CiCkkX": {
       "type": "custom-liquid",
       "name": "t:names.custom_liquid",
@@ -298,6 +358,48 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 48,
         "padding-block-end": 48
+      }
+    },
+    "image_grid_overlay_3xK7mN": {
+      "type": "image-grid-overlay",
+      "name": "Image Grid with Overlay",
+      "settings": {
+        "show_title": true,
+        "title": "Image Grid",
+        "grid_gap": 20,
+        "image_height": 400,
+        "border_radius": 8,
+        "overlay_position": "flex-end",
+        "overlay_opacity": 40,
+        "overlay_padding": 20,
+        "text_color": "#ffffff",
+        "heading_font_size": 28,
+        "subheading_font_size": 16,
+        "description_font_size": 14,
+        "button_font_size": 14,
+        "button_padding_v": 10,
+        "button_padding_h": 20,
+        "button_border_radius": 4,
+        "button_bg_color": "#000000",
+        "button_hover_bg_color": "#333333",
+        "button_text_color": "#ffffff",
+        "section_width": "page-width",
+        "gap": 24,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "heading_1": "Image One",
+        "subheading_1": "Subheading",
+        "description_1": "Add descriptive text here",
+        "link_text_1": "Learn More",
+        "heading_2": "Image Two",
+        "subheading_2": "Subheading",
+        "description_2": "Add descriptive text here",
+        "link_text_2": "Learn More",
+        "heading_3": "Image Three",
+        "subheading_3": "Subheading",
+        "description_3": "Add descriptive text here",
+        "link_text_3": "Learn More"
       }
     },
     "section_9ge7Qm": {
@@ -1507,8 +1609,11 @@
   },
   "order": [
     "hero_jVaWmY",
+    "image_full_width_XY12",
+    "women_products_grid_9Zk2mL",
     "custom_liquid_CiCkkX",
     "product_list_fa6P9H",
+    "image_grid_overlay_3xK7mN",
     "section_9ge7Qm",
     "slideshow_XRd6gc",
     "collection_list_fHap8j",
